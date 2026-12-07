@@ -21,3 +21,12 @@ jobs:
 
       - name: Run Formatter
         run: npm run format
+
+      - name: Install maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+
+      - name: Verify maestro installation
+        run: maestro --version
+
+      - name: Run maestro checks
+        run: maestro check-syntax maestro/**/*.yaml
