@@ -1,7 +1,8 @@
 appId: nl.amsterdam.app.dev
 ---
 - tapOn:
-    id: AddressAddButton
+    id: 'PersonalDetailsMyAddressButton'
+
 - waitForAnimationToEnd
 
 - inputText: ${ADDRESS}

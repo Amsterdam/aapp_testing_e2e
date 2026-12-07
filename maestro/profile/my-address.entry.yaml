@@ -8,7 +8,7 @@ appId: nl.amsterdam.app.dev
       MODULE: HeaderUserIcon
 
 - tapOn:
-    id: UserNavigationToAddressButton
+    id: 'UserNavigationToUserPersonalDetailsButton'
 
 - runFlow:
     label: Add address
@@ -17,29 +17,18 @@ appId: nl.amsterdam.app.dev
       ADDRESS: Cruquiusweg 5
       BAGID: '0363200000406068'
 
-- runFlow:
-    label: Test Address Add Alert
-    commands:
-      - tapOn:
-          id: AddressAddedAlert
-      - waitForAnimationToEnd
+- tapOn:
+    id: 'PersonalDetailsMyAddressButton'
 
 - tapOn:
-    label: Delete Address
-    id: AddressDeleteButton
-
-- runFlow:
-    label: Test Address Delete Alert
-    commands:
-      - tapOn:
-          id: AddressDeletedAlert
-      - waitForAnimationToEnd
+    id: 'PersonalDetailsAddressBottomsheetChangeAddressButton'
+    index: 1
 
 - runFlow:
     label: Test privacy info modal link
     commands:
       - tapOn:
-          id: AddressUseOfLocationLink
+          id: 'UserUseOfPersonalDetailsLink'
       - waitForAnimationToEnd
       - tapOn:
-          id: AddressPrivacyInfoModalCloseButton
+          id: 'PersonalDetailsScreenBottomSheetBottomSheetCloseButton'
