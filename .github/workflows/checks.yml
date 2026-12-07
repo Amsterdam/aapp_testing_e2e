@@ -17,8 +17,8 @@ jobs:
       - name: Install maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
 
-      - name: Verify maestro installation
-        run: export PATH="$PATH":"$HOME/.maestro/bin" && maestro --version
+      - name: Copy credentials.ci.js
+        run: cp scripts/credentials.ci.js scripts/credentials.js
 
       - name: Run maestro checks
         run: $HOME/.maestro/bin/maestro check-syntax maestro/**/*.yaml
