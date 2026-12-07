@@ -17,14 +17,11 @@ jobs:
       - name: Install maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
 
-      - name: Add Maestro to path
-        run: export PATH="$PATH":"$HOME/.maestro/bin"
-
       - name: Verify maestro installation
-        run: maestro --version
+        run: export PATH="$PATH":"$HOME/.maestro/bin" && maestro --version
 
       - name: Run maestro checks
-        run: maestro check-syntax maestro/**/*.yaml
+        run: $HOME/.maestro/bin/maestro check-syntax maestro/**/*.yaml
 
       - uses: ./.github/actions/install-node
 
