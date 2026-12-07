@@ -14,14 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: ./.github/actions/install-node
-
-      - name: Install dependencies
-        run: npm ci --no-audit
-
-      - name: Run Formatter
-        run: npm run format
-
       - name: Install maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
 
@@ -30,3 +22,11 @@ jobs:
 
       - name: Run maestro checks
         run: maestro check-syntax maestro/**/*.yaml
+
+      - uses: ./.github/actions/install-node
+
+      - name: Install dependencies
+        run: npm ci --no-audit
+
+      - name: Run Formatter
+        run: npm run format
