@@ -18,7 +18,7 @@ jobs:
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
 
       - name: Copy credentials.ci.js
-        run: cp scripts/credentials.ci.js scripts/credentials.js
+        run: cp maestro/scripts/credentials.ci.js maestro/scripts/credentials.js
 
       - name: Run maestro checks
         run: $HOME/.maestro/bin/maestro check-syntax maestro/**/*.yaml
