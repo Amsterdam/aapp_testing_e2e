@@ -14,6 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Install maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+
+      - name: Copy credentials.ci.js
+        run: cp maestro/scripts/credentials.ci.js maestro/scripts/credentials.js
+
+      - name: Run maestro checks
+        run: $HOME/.maestro/bin/maestro check-syntax maestro/**/*.entry.yaml maestro/**/**/*.entry.yaml
+
       - uses: ./.github/actions/install-node
 
       - name: Install dependencies
