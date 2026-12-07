@@ -17,6 +17,9 @@ jobs:
       - name: Install maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
 
+      - name: Add Maestro to path
+        run: export PATH="$PATH":"$HOME/.maestro/bin"
+
       - name: Verify maestro installation
         run: maestro --version
 
