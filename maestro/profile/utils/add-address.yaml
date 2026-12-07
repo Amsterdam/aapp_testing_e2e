@@ -1,7 +1,7 @@
 appId: nl.amsterdam.app.dev
 ---
 - tapOn:
-    id: "PersonalDetailsMyAddressButton"
+    id: 'PersonalDetailsMyAddressButton'
 
 - waitForAnimationToEnd
 
