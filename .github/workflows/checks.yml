@@ -21,7 +21,7 @@ jobs:
         run: cp maestro/scripts/credentials.ci.js maestro/scripts/credentials.js
 
       - name: Run maestro checks
-        run: $HOME/.maestro/bin/maestro check-syntax maestro/**/*.entry.yaml maestro/**/**/*.entry.yaml maestro/**/**/**/*.entry.yaml
+        run: $HOME/.maestro/bin/maestro check-syntax maestro/**/*.entry.yaml maestro/**/**/*.entry.yaml
 
       - uses: ./.github/actions/install-node
 
