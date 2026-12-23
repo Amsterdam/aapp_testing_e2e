@@ -17,7 +17,7 @@ appId: nl.amsterdam.app.dev
     id: ParkingSessionUseFavoriteMachineButton
 - tapOn:
     id: SelectParkingMachineButton
-- runFlow: './choose-end-time-scrollwheel..yaml'
+- runFlow: './choose-end-time-scrollwheel.yaml'
 - scrollUntilVisible:
     element:
       id: ParkingStartSession.*Button
