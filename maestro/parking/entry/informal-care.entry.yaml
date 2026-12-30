@@ -5,50 +5,47 @@ appId: nl.amsterdam.app.dev
     env:
       ENVIRONMENT: Acceptance
       MODULE: HomeParkingModuleButton
-- runScript: ../../scripts/credentials.js
+- runFlow: ../../shared/load-credentials.yaml
 - runFlow:
     file: ../shared/login.yaml
     env:
       REPORT_CODE: ${output.parkingInformalCareReportCode}
       PIN_CODE: ${output.parkingInformalCarePinCode}
 - tapOn:
-    id: "ParkingGoToStartSessionMantelzorgvergunningButton"
+    id: 'ParkingGoToStartSessionMantelzorgvergunningButton'
 - tapOn:
-    id: "ParkingChooseLicensePlateButton"
+    id: 'ParkingChooseLicensePlateButton'
 - tapOn:
-    id: "ParkingSessionSelectLicensePlateTopTaskButton"
+    id: 'ParkingSessionSelectLicensePlateTopTaskButton'
 - tapOn:
-    id: "ParkingActivateLicensePlateMantelzorgvergunningButton"
+    id: 'ParkingActivateLicensePlateMantelzorgvergunningButton'
 - runFlow:
     when:
-        visible:
-            id: "ParkingChooseLicensePlateButtonErrorText"
+      visible:
+        id: 'ParkingChooseLicensePlateButtonErrorText'
     commands:
-        - tapOn:
-            id: "ParkingChooseLicensePlateButton"
-        - tapOn:
-            id: "ParkingSessionSelectLicensePlateTopTaskButton"
-            index: 1
-        - tapOn:
-            id: "ParkingActivateLicensePlateMantelzorgvergunningButton"
+      - tapOn:
+          id: 'ParkingChooseLicensePlateButton'
+      - tapOn:
+          id: 'ParkingSessionSelectLicensePlateTopTaskButton'
+          index: 1
+      - tapOn:
+          id: 'ParkingActivateLicensePlateMantelzorgvergunningButton'
 - tapOn:
-    id: "ParkingStartSessionSuccessAlert"
+    id: 'ParkingStartSessionSuccessAlert'
 - assertVisible:
-    id: "ParkingSessionNavigationButton"
+    id: 'ParkingSessionNavigationButton'
 - runFlow:
     file: '../navigation/history.yaml'
 - tapOn:
     id: HeaderBackButton
 - tapOn:
-    id: "ParkingLicensePlatesButton"
+    id: 'ParkingLicensePlatesButton'
 - assertVisible:
-    id: "LicensePlateListItemNavigationButton"
+    id: 'LicensePlateListItemNavigationButton'
 - assertVisible:
-    id: "ParkingMyLicensePlatesForceLicensePlatesPhoneExternalLinkButton"
+    id: 'ParkingMyLicensePlatesForceLicensePlatesPhoneExternalLinkButton'
 - tapOn:
     id: HeaderBackButton
 - runFlow:
     file: '../navigation/permit-zone.yaml'
-
-
-

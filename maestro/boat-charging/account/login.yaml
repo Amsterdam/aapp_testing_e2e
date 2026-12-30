@@ -1,0 +1,29 @@
+appId: nl.amsterdam.app.dev
+---
+- tapOn:
+    id: 'BoatChargingLoginFormEmailTextInputFieldInput'
+- inputText: ${EMAIL_ADDRESS}
+- tapOn:
+    id: 'BoatChargingLoginFormPasswordInputFieldInput'
+
+- inputText: ${PASSWORD}
+- tapOn:
+    id: 'BoatChargingLoginFormSubmitButton'
+
+- waitForAnimationToEnd
+
+- runFlow:
+    label: 'Decline save password (iOS) if prompted'
+    when:
+      visible: 'Not Now|Niet Nu'
+    commands:
+      - tapOn: 'Not Now|Niet Nu'
+
+- assertNotVisible:
+    id: 'BoatChargingLoginFormSubmitButton'
+
+- runFlow:
+    label: 'Handle access code'
+    file: '../../shared/access-code.yaml'
+    env:
+      NEXT_BUTTON_ID: 'BoatChargingLoginStepsScreenNextButton'

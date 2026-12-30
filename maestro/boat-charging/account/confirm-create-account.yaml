@@ -1,0 +1,8 @@
+appId: nl.amsterdam.app.dev
+---
+- tapOn:
+    id: 'BoatChargingCreateAccountConfirmFormConfirmationCodeInputFieldInput'
+- inputText: ${CONFIRMATION_CODE}
+- runFlow: '../../shared/close-keyboard.yaml'
+- tapOn:
+    id: 'BoatChargingCreateAccountConfirmSubmitButton'

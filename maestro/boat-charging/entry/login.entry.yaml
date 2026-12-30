@@ -1,0 +1,78 @@
+appId: nl.amsterdam.app.dev
+---
+- runFlow:
+    label: Clean app start
+    file: ../../shared/open-module-from-fresh-app.yaml
+    env:
+      ENVIRONMENT: Acceptance
+      MODULE: HeaderUserIcon
+
+- runFlow: ../../shared/load-credentials.yaml
+
+- tapOn:
+    id: 'UserNavigationToAccountsButton'
+- scrollUntilVisible:
+    element:
+      id: 'UserAccountBoatChargingLoginButton'
+
+# From accounts screen
+- runFlow:
+    label: 'Login from accounts screen'
+    commands:
+      - tapOn:
+          id: 'UserAccountBoatChargingLoginButton'
+      - runFlow:
+          file: '../account/login.yaml'
+          env:
+            EMAIL_ADDRESS: ${output.boatChargingEmail}
+            PASSWORD: ${output.boatChargingPassword}
+
+- runFlow:
+    label: 'Logout after login from accounts screen'
+    file: '../account/logout.yaml'
+
+# From boat charging history screen
+- runFlow:
+    label: 'Login from charging history'
+    commands:
+      - tapOn:
+          id: 'UserAccountBoatChargingModuleTitle'
+      - tapOn:
+          id: 'BoatChargingMenuHeaderButton'
+      - tapOn:
+          id: 'BoatChargingHeaderMenuHistoryButton'
+      - waitForAnimationToEnd
+      - tapOn:
+          id: 'BoatChargingLoginRegisterLoginButton'
+      - waitForAnimationToEnd
+      - runFlow:
+          file: '../account/login.yaml'
+          env:
+            EMAIL_ADDRESS: ${output.boatChargingEmail}
+            PASSWORD: ${output.boatChargingPassword}
+
+- runFlow:
+    label: 'Logout after login from charging history'
+    file: '../account/logout.yaml'
+
+# From my vignettes screen
+- runFlow:
+    label: 'Login from my vignettes'
+    commands:
+      - tapOn:
+          id: 'UserAccountBoatChargingModuleTitle'
+      - tapOn:
+          id: 'BoatChargingMenuHeaderButton'
+      - tapOn:
+          id: 'BoatChargingHeaderMenuMyVignettesButton'
+      - waitForAnimationToEnd
+      - tapOn:
+          id: 'BoatChargingLoginRegisterLoginButton'
+      - waitForAnimationToEnd
+      - runFlow:
+          file: '../account/login.yaml'
+          env:
+            EMAIL_ADDRESS: ${output.boatChargingEmail}
+            PASSWORD: ${output.boatChargingPassword}
+
+# TODO: Add login from session init flow

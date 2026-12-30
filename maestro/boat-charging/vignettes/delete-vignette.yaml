@@ -1,0 +1,18 @@
+appId: nl.amsterdam.app.dev
+onFlowStart:
+  - runScript: './utils/formatVignetteNumber.js'
+---
+- assertVisible: ${output.utils.formatVignetteNumber(VIGNETTE_NUMBER)}
+
+- tapOn: ${output.utils.formatVignetteNumber(VIGNETTE_NUMBER)}
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "BoatChargingVignetteFormDeleteButton"
+- waitForAnimationToEnd
+
+- assertNotVisible: ${output.utils.formatVignetteNumber(VIGNETTE_NUMBER)}
+
+
+
+

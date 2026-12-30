@@ -1,0 +1,19 @@
+appId: nl.amsterdam.app.dev
+---
+- launchApp:
+    clearState: false
+
+- waitForAnimationToEnd
+
+- tapOn:
+    id: 'HeaderUserIcon'
+
+- tapOn:
+    id: 'UserNavigationToAccountsButton'
+- scrollUntilVisible:
+    element:
+      id: 'UserAccountBoatChargingLogoutButton'
+- tapOn:
+    id: 'UserAccountBoatChargingLogoutButton'
+- tapOn:
+    id: 'UserLogoutModuleLogoutButton'

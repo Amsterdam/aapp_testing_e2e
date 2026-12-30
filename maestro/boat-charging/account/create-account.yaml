@@ -1,0 +1,37 @@
+appId: nl.amsterdam.app.dev
+---
+- runFlow:
+    label: 'Fill in email address'
+    commands:
+      - tapOn:
+          id: 'BoatChargingCreateAccountFormEmailTextInputFieldInput'
+      - inputText: ${EMAIL_ADDRESS}
+
+- runFlow:
+    label: 'Fill in passwords (We start from repeat password input to prevent iOS Autofill popup from blocking)'
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: 'BoatChargingCreateAccountFormRepeatPasswordInputFieldInput'
+      - tapOn:
+          id: 'BoatChargingCreateAccountFormRepeatPasswordInputFieldInput'
+      - inputText: ${PASSWORD}
+      - tapOn:
+          id: 'BoatChargingCreateAccountFormPasswordInputFieldInput'
+      - inputText: ${PASSWORD}
+      - runFlow: '../../shared/close-keyboard.yaml'
+
+- runFlow:
+    label: 'Submit form'
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: 'BoatChargingCreateAccountFormSubmitButton'
+      - assertVisible:
+          id: 'BoatChargingCreateAccountFormPrivacyStatementExternalLink'
+      - tapOn:
+          id: 'BoatChargingCreateAccountFormSubmitButton'
+      - waitForAnimationToEnd:
+          timeout: 10000
+      - assertVisible:
+          id: 'BoatChargingCreateAccountConfirmFormConfirmationCodeInputFieldInput'

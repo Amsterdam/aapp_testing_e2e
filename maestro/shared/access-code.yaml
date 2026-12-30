@@ -1,0 +1,16 @@
+appId: nl.amsterdam.app.dev
+---
+- runFlow:
+    label: 'Set up access code if not configured'
+    when:
+      visible:
+        id: ${NEXT_BUTTON_ID}
+    file: './set-up-access-code.yaml'
+    env:
+      NEXT_BUTTON_ID: ${NEXT_BUTTON_ID}
+- runFlow:
+    label: 'Fill in access code if configured'
+    file: './EnterAccessCode.yaml'
+    when:
+      visible:
+        id: 'AccessCodeScreen'
