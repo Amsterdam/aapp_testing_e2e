@@ -1,0 +1,20 @@
+appId: nl.amsterdam.app.dev
+---
+- tapOn:
+    id: ${NEXT_BUTTON_ID}
+- repeat:
+    times: 2
+    commands:
+      - runFlow: ./EnterAccessCode.yaml
+- tapOn:
+    id: ${NEXT_BUTTON_ID}
+- waitForAnimationToEnd
+- runFlow: ./EnterAccessCode.yaml
+- runFlow:
+    label: Decline biometrics when prompted (if needed)
+    when:
+      visible:
+        id: BiometricsPermissionScreen
+    commands:
+      - tapOn:
+          id: AccessCodeBiometricsPermissionScreenSubmitButton

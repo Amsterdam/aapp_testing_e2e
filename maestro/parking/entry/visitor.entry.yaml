@@ -5,41 +5,41 @@ appId: nl.amsterdam.app.dev
     env:
       ENVIRONMENT: Acceptance
       MODULE: HomeParkingModuleButton
-- runScript: ../../scripts/credentials.js
+- runFlow: ../../shared/load-credentials.yaml
 - runFlow:
     file: ../shared/login.yaml
     env:
       REPORT_CODE: ${output.parkingVisitorReportCode}
       PIN_CODE: ${output.parkingVisitorPinCode}
 - tapOn:
-    id: "ParkingSessionShowVisitorSessionsButton"
+    id: 'ParkingSessionShowVisitorSessionsButton'
 - tapOn:
-    id: "ParkingSessionShowVisitorSessionsFormLicensePlateInputFieldInput"
-- inputText: "TEST1"
+    id: 'ParkingSessionShowVisitorSessionsFormLicensePlateInputFieldInput'
+- inputText: 'TEST1'
 - scrollUntilVisible:
     element:
-        id: "ParkingSessionShowVisitorSessionsFormSubmitButton"
+      id: 'ParkingSessionShowVisitorSessionsFormSubmitButton'
 - tapOn:
-    id: "ParkingSessionShowVisitorSessionsFormSubmitButton"
-- assertVisible: "Kenteken TEST1"
+    id: 'ParkingSessionShowVisitorSessionsFormSubmitButton'
+- assertVisible: 'Kenteken TEST1'
 - tapOn:
-    id: "ParkingGoToStartSessionBezoekersvergunningButton"
+    id: 'ParkingGoToStartSessionBezoekersvergunningButton'
 - assertVisible:
-    id: "ParkingStartSessionVisitorPermitZoneParagraph"
+    id: 'ParkingStartSessionVisitorPermitZoneParagraph'
 - copyTextFrom:
-    id: "ParkingVisitorLicensePlateInputFieldInput"
+    id: 'ParkingVisitorLicensePlateInputFieldInput'
 - assertTrue: ${maestro.copiedText === "TEST1"}
 - assertVisible:
-    id: "ParkingChooseParkingMachineButton"
+    id: 'ParkingChooseParkingMachineButton'
 - assertVisible:
-    id: "ParkingChooseStartTimeButton"
+    id: 'ParkingChooseStartTimeButton'
 - assertVisible:
-    id: "ParkingChooseEndTimeButton"
+    id: 'ParkingChooseEndTimeButton'
 - assertVisible:
-    id: "ParkingStartSessionBezoekersvergunningButton"
+    id: 'ParkingStartSessionBezoekersvergunningButton'
 - tapOn:
-    id: "HeaderBackButton"
+    id: 'HeaderBackButton'
 - assertVisible:
-    id: "ParkingGoToStartSessionBezoekersvergunningButton"
+    id: 'ParkingGoToStartSessionBezoekersvergunningButton'
 - runFlow:
-    file: "../navigation/permit-zone.yaml"
+    file: '../navigation/permit-zone.yaml'

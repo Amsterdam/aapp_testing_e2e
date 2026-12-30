@@ -5,7 +5,7 @@ appId: nl.amsterdam.app.dev
     env:
       ENVIRONMENT: Acceptance
       MODULE: HomeParkingModuleButton
-- runScript: ../../scripts/credentials.js
+- runFlow: ../../shared/load-credentials.yaml
 - runFlow:
     file: ../shared/login.yaml
     env:
@@ -15,20 +15,19 @@ appId: nl.amsterdam.app.dev
     file: ../shared/select-permit.yaml
     env:
       PERMIT_NAME: 'Bezoekersparkeervergunning( \(1004\))?'
-- runFlow: 
+- runFlow:
     file: '../shared/start-session.yaml'
     env:
-        IS_PAID: 'true'
+      IS_PAID: 'true'
 - runFlow: '../sessions/active.yaml'
 - tapOn:
     id: HeaderBackButton
-- runFlow: 
+- runFlow:
     file: '../navigation/navigation.yaml'
     env:
-        IS_PAID: 'true'
+      IS_PAID: 'true'
 - runFlow: '../visitor-payment/visitor-payment.yaml'
 - assertVisible:
-    id: "ParkingPermitBalanceMoneyAddButton"
+    id: 'ParkingPermitBalanceMoneyAddButton'
 - assertVisible:
-    id: "ParkingHomeParkingInformationExternalLinkButton"
-
+    id: 'ParkingHomeParkingInformationExternalLinkButton'
