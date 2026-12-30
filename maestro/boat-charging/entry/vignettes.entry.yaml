@@ -1,0 +1,52 @@
+appId: nl.amsterdam.app.dev
+---
+- runFlow:
+    label: Clean app start
+    file: ../../shared/open-module-from-fresh-app.yaml
+    env:
+      ENVIRONMENT: Acceptance
+      MODULE: HeaderUserIcon
+
+- runFlow: ../../shared/load-credentials.yaml
+
+- tapOn:
+    id: 'UserNavigationToAccountsButton'
+- scrollUntilVisible:
+    element:
+      id: 'UserAccountBoatChargingLoginButton'
+
+- runFlow:
+    label: 'Login'
+    commands:
+      - tapOn:
+          id: 'UserAccountBoatChargingLoginButton'
+      - runFlow:
+          file: '../account/login.yaml'
+          env:
+            EMAIL_ADDRESS: ${output.boatChargingEmail}
+            PASSWORD: ${output.boatChargingPassword}
+
+- tapOn:
+    id: "BoatChargingMenuHeaderButton"
+- tapOn:
+    id: "BoatChargingHeaderMenuMyVignettesButton"
+
+- runFlow: 
+    label: 'Add vignette'
+    file: '../vignettes/add-vignette.yaml'
+    env:
+        VIGNETTE_NUMBER: ${output.vignetteNumber1} 
+        POSTAL_CODE: ${output.vignettePostalCode1} 
+
+- runFlow: 
+    label: 'Edit vignette'
+    file: '../vignettes/edit-vignette.yaml'
+    env:
+        VIGNETTE_NUMBER: ${output.vignetteNumber2} 
+        POSTAL_CODE: ${output.vignettePostalCode2} 
+
+- runFlow: 
+    label: 'Delete vignette'
+    file: '../vignettes/delete-vignette.yaml'
+    env:
+        VIGNETTE_NUMBER: ${output.vignetteNumber2} 

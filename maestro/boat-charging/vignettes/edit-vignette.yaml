@@ -1,0 +1,37 @@
+appId: nl.amsterdam.app.dev
+onFlowStart:
+  - runScript: './utils/formatVignetteNumber.js'
+---
+
+- tapOn:
+    id: "VignetteListItemTopTaskButton"
+    index: 0
+- waitForAnimationToEnd
+
+- runFlow: 
+    label: 'Edit vignette number and postal code'
+    commands: 
+        - tapOn:
+            id: 'BoatChargingVignetteNumberFormInputFieldInput'
+        - eraseText
+        - inputText: ${VIGNETTE_NUMBER}
+        - runFlow: '../../shared/close-keyboard.yaml'
+
+        - tapOn:
+            id: "BoatChargingVignettePostalCodeFormInputFieldInput"
+        - eraseText
+        - inputText: ${POSTAL_CODE}
+        - runFlow: '../../shared/close-keyboard.yaml'
+
+- tapOn:
+    id: "BoatChargingVignetteFormEditButton"
+- waitForAnimationToEnd
+
+- assertVisible: ${output.utils.formatVignetteNumber(VIGNETTE_NUMBER)}
+
+
+
+
+
+
+

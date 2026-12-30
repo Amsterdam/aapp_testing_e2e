@@ -19,6 +19,9 @@ appId: nl.amsterdam.app.dev
     commands:
       - tapOn: 'Not Now|Niet Nu'
 
+- assertNotVisible:
+    id: 'BoatChargingLoginFormSubmitButton'
+
 - runFlow:
     label: 'Handle access code'
     file: '../../shared/access-code.yaml'
